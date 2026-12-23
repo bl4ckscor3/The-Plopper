@@ -10,6 +10,7 @@ import bl4ckscor3.mod.theplopper.block.PlopperBlockEntity;
 import bl4ckscor3.mod.theplopper.lib.Platform;
 import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.menu.v1.ExtendedMenuProvider;
 import net.fabricmc.fabric.api.menu.v1.ExtendedMenuType;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
@@ -33,6 +34,8 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -50,6 +53,14 @@ public class FabricEntrypoint implements ModInitializer, Platform {
 
 			return null;
 		}, ThePlopper.PLOPPER_BLOCK_ENTITY_TYPE.get());
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(output -> {
+			output.accept(new ItemStack(ThePlopper.THE_PLOPPER_ITEM.get()), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+			output.accept(new ItemStack(ThePlopper.RANGE_UPGRADE.get()), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+		});
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.REDSTONE_BLOCKS).register(output -> {
+			output.accept(new ItemStack(ThePlopper.THE_PLOPPER_ITEM.get()), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+			output.accept(new ItemStack(ThePlopper.RANGE_UPGRADE.get()), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+		});
 	}
 
 	@Override
