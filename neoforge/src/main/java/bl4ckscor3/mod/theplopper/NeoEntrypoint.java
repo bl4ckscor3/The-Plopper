@@ -10,10 +10,14 @@ import bl4ckscor3.mod.theplopper.lib.Platform;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
@@ -63,7 +67,22 @@ public class NeoEntrypoint implements Platform {
 
 	@Override
 	public void openPlopperMenu(ServerPlayer player, MenuProvider be, BlockPos pos) {
-		player.openMenu(be, pos);
+		player.openMenu(new MenuProvider() {
+			@Override
+			public AbstractContainerMenu createMenu(int containerId, Inventory inventory, Player player) {
+				return be.createMenu(containerId, inventory, player);
+			}
+
+			@Override
+			public Component getDisplayName() {
+				return be.getDisplayName();
+			}
+
+			@Override
+			public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+				buffer.writeBlockPos(pos);
+			}
+		});
 	}
 
 	@Override

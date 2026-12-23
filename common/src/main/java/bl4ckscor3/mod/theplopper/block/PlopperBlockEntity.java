@@ -4,7 +4,7 @@ import bl4ckscor3.mod.theplopper.Configuration;
 import bl4ckscor3.mod.theplopper.ThePlopper;
 import bl4ckscor3.mod.theplopper.tracking.PlopperTracker;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -100,7 +100,7 @@ public class PlopperBlockEntity extends BaseContainerBlockEntity {
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider lookupProvider) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider lookupProvider) {
 		return saveCustomOnly(lookupProvider);
 	}
 

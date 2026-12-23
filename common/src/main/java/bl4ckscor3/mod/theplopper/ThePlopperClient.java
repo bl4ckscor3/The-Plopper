@@ -1,27 +1,24 @@
 package bl4ckscor3.mod.theplopper;
 
+import bl4ckscor3.mod.theplopper.block.PlopperMenu;
 import bl4ckscor3.mod.theplopper.client.PlopperScreen;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.inventory.MenuAccess;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.MenuType;
+import bl4ckscor3.mod.theplopper.lib.ClientPlatform;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.gui.screens.MenuScreens;
 
 public class ThePlopperClient {
-	private ThePlopperClient() {}
+	private static ClientPlatform platform;
 
-	public static void registerMenuScreen(MenuScreenRegistration event) {
-		event.register(ThePlopper.PLOPPER_MENU_TYPE.get(), PlopperScreen::new);
+	public synchronized static void initialize(ClientPlatform platform) {
+		if (ThePlopperClient.platform != null) {
+			throw new IllegalArgumentException(ThePlopper.MODID + " client platform has already been initialized");
+		}
+
+		ThePlopperClient.platform = platform;
+		platform.register(ClientRegistries.MENU_SCREEN, () -> (MenuScreens.ScreenConstructor<PlopperMenu, PlopperScreen>) PlopperScreen::new, "plopper");
 	}
 
-	@FunctionalInterface
-	public interface MenuScreenRegistration {
-		<M extends AbstractContainerMenu, S extends Screen & MenuAccess<M>> void register(MenuType<M> menuType, ScreenConstructor<M, S> screenConstructor);
-	}
-
-	@FunctionalInterface
-	public interface ScreenConstructor<M extends AbstractContainerMenu, S extends Screen & MenuAccess<M>> {
-		S create(M menu, Inventory inv, Component title);
+	public static ClientPlatform platform() {
+		return platform;
 	}
 }

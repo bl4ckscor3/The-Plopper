@@ -8,7 +8,8 @@ import org.jspecify.annotations.Nullable;
 import bl4ckscor3.mod.theplopper.block.ExtractOnlyItemStorage;
 import bl4ckscor3.mod.theplopper.block.PlopperBlockEntity;
 import bl4ckscor3.mod.theplopper.lib.Platform;
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.menu.v1.ExtendedMenuProvider;
 import net.fabricmc.fabric.api.menu.v1.ExtendedMenuType;
@@ -37,13 +38,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.neoforged.fml.config.ModConfig;
 
 public class FabricEntrypoint implements ModInitializer, Platform {
 	@Override
 	public void onInitialize() {
 		ThePlopper.initialize(this);
-		ConfigRegistry.INSTANCE.register(ThePlopper.MODID, ModConfig.Type.COMMON, Configuration.CONFIG_SPEC);
+		ConfigRegistry.INSTANCE.register(ThePlopper.MODID, ModConfig.Type.LOCAL, Configuration.CONFIG_SPEC);
 		ItemStorage.SIDED.registerForBlockEntities((be, side) -> {
 			if (side == Direction.DOWN || Configuration.CONFIG.bypassOutputSide.get())
 				return new ExtractOnlyItemStorage(ContainerStorage.of((Container) be, side));
