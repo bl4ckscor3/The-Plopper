@@ -20,6 +20,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -34,6 +35,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.entity.item.ItemExpireEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.transfer.ResourceHandler;
@@ -53,6 +55,14 @@ public class NeoEntrypoint implements Platform {
 		ThePlopper.initialize(this);
 		modContainer.registerConfig(ModConfig.Type.LOCAL, Configuration.CONFIG_SPEC);
 		NeoForge.EVENT_BUS.addListener((ItemExpireEvent event) -> ThePlopper.checkForPloppers(event.getEntity()));
+	}
+
+	@SubscribeEvent
+	public static void onCreativeModeTabBuildContents(BuildCreativeModeTabContentsEvent event) {
+		if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS || event.getTabKey() == CreativeModeTabs.REDSTONE_BLOCKS) {
+			event.accept(ThePlopper.THE_PLOPPER_ITEM.get());
+			event.accept(ThePlopper.RANGE_UPGRADE.get());
+		}
 	}
 
 	@SubscribeEvent
